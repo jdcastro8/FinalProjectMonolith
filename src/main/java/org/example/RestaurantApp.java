@@ -33,6 +33,10 @@ public class RestaurantApp {
                 .setDiscountStrategy(new StudentDiscount())
                 .build();
 
+        CustomerNotifier notifier = new CustomerNotifier();
+
+        order.addObserver(notifier);
+
         System.out.println();
         System.out.println("Customer Order");
         System.out.println("==============================");
@@ -57,5 +61,37 @@ public class RestaurantApp {
 
         System.out.printf("Total: $%.2f%n",
                 order.getTotal());
+
+        System.out.println();
+        System.out.println("Payment Processing");
+        System.out.println("==============================");
+
+        PaymentProcessor processor = new PaymentProcessor();
+
+        boolean paymentSuccessful =
+                processor.processPayment(order, order.getTotal());
+
+        if (paymentSuccessful) {
+            System.out.println("Payment successful!");
+        } else {
+            System.out.println("Payment failed!");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("Order Status Tracking");
+        System.out.println("==============================");
+
+        System.out.println("Initial Status: " + order.getStatus());
+
+        order.advanceStatus();
+        order.advanceStatus();
+        order.advanceStatus();
+
+        System.out.println();
+        System.out.println("Final Status: " + order.getStatus());
+
+        System.out.println("Thank you for visiting "
+                + config.getRestaurantName() + "!");
     }
 }
