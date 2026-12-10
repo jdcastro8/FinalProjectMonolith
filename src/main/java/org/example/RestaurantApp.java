@@ -23,17 +23,39 @@ public class RestaurantApp {
         System.out.printf("%s: $%.2f%n",
                 salad.getName(), salad.getPrice());
 
-        MenuItem customizedBurger = new CheeseDecorator(burger);
-        customizedBurger = new BaconDecorator(customizedBurger);
+        MenuItem customizedBurger =
+                new BaconDecorator(new CheeseDecorator(burger));
+
+        Order order = new OrderBuilder()
+                .setCustomerName("Julian")
+                .addItem(customizedBurger)
+                .addItem(pizza)
+                .setDiscountStrategy(new StudentDiscount())
+                .build();
 
         System.out.println();
-        System.out.println("Customized Order:");
+        System.out.println("Customer Order");
+        System.out.println("==============================");
+        System.out.println("Customer: " + order.getCustomerName());
 
-        System.out.printf("%s: $%.2f%n",
-                customizedBurger.getName(),
-                customizedBurger.getPrice());
+        for (MenuItem item : order.getItems()) {
 
-        System.out.printf("Restaurant Tax Rate: %.1f%%%n",
-                config.getTaxRate() * 100);
+            System.out.printf("%s: $%.2f%n",
+                    item.getName(), item.getPrice());
+        }
+
+        System.out.println("------------------------------");
+
+        System.out.printf("Subtotal: $%.2f%n",
+                order.getSubtotal());
+
+        System.out.printf("Student Discount: -$%.2f%n",
+                order.getDiscountAmount());
+
+        System.out.printf("Tax: $%.2f%n",
+                order.getTax());
+
+        System.out.printf("Total: $%.2f%n",
+                order.getTotal());
     }
 }
