@@ -1,0 +1,82 @@
+@startuml
+
+title Bronco Kitchen - Behavioral Design Patterns
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Order {
+    - discountStrategy : DiscountStrategy
+    - observers : List<OrderObserver>
+    - state : OrderState
+    - paid : boolean
+    + setDiscountStrategy(strategy : DiscountStrategy)
+    + getDiscountedSubtotal() : double
+    + addObserver(observer : OrderObserver)
+    + removeObserver(observer : OrderObserver)
+    - notifyObservers()
+    + getStatus() : String
+    + advanceStatus()
+    ~ setState(state : OrderState)
+    + isPaid() : boolean
+}
+
+package "Strategy Pattern" {
+
+    interface DiscountStrategy {
+        + applyDiscount(subtotal : double) : double
+    }
+
+    class NoDiscount
+    class StudentDiscount
+    class SeniorDiscount
+    class PromotionalDiscount
+
+    DiscountStrategy <|.. NoDiscount
+    DiscountStrategy <|.. StudentDiscount
+    DiscountStrategy <|.. SeniorDiscount
+    DiscountStrategy <|.. PromotionalDiscount
+}
+
+package "Observer Pattern" {
+
+    interface OrderObserver {
+        + update(customerName : String, status : String)
+    }
+
+    class CustomerNotifier {
+        - notifications : List<String>
+        + update(customerName : String, status : String)
+        + getNotifications() : List<String>
+    }
+
+    OrderObserver <|.. CustomerNotifier
+}
+
+package "State Pattern" {
+
+    interface OrderState {
+        + getStatus() : String
+        + next(order : Order)
+    }
+
+    class PendingState
+    class PreparingState
+    class ReadyState
+    class CompletedState
+
+    OrderState <|.. PendingState
+    OrderState <|.. PreparingState
+    OrderState <|.. ReadyState
+    OrderState <|.. CompletedState
+}
+
+Order --> "1" DiscountStrategy : uses
+Order --> "0..*" OrderObserver : notifies
+Order --> "1" OrderState : current state
+
+PendingState ..> PreparingState : transitions to
+PreparingState ..> ReadyState : transitions to
+ReadyState ..> CompletedState : transitions to
+
+@enduml

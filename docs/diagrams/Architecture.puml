@@ -1,0 +1,63 @@
+@startuml
+
+title Bronco Kitchen - Monolithic Architecture
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor Customer
+
+rectangle "Single Java Application / JVM" {
+
+    component "RestaurantApp" as App
+
+    package "Presentation Layer" {
+        component InputHandler
+        component ReceiptPrinter
+    }
+
+    package "Application Layer" {
+        component RestaurantService
+        component MenuService
+        component PaymentProcessor
+    }
+
+    package "Domain Layer" {
+        component Order
+        component OrderBuilder
+        component MenuItems
+        component DiscountStrategies
+        component OrderStates
+        component CustomerNotifier
+        component RestaurantConfig
+    }
+
+    App --> RestaurantService
+    App --> InputHandler
+
+    RestaurantService --> InputHandler
+    RestaurantService --> ReceiptPrinter
+    RestaurantService --> MenuService
+    RestaurantService --> PaymentProcessor
+    RestaurantService --> OrderBuilder
+    RestaurantService --> CustomerNotifier
+    RestaurantService --> Order
+    RestaurantService --> RestaurantConfig
+
+    MenuService --> MenuItems
+    MenuService --> DiscountStrategies
+
+    OrderBuilder --> Order
+    ReceiptPrinter --> Order
+    PaymentProcessor --> Order
+
+    Order --> MenuItems
+    Order --> DiscountStrategies
+    Order --> OrderStates
+    Order --> CustomerNotifier : via OrderObserver
+    Order --> RestaurantConfig
+}
+
+Customer --> App : Console input and output
+
+@enduml

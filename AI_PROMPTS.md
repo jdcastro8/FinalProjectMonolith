@@ -86,3 +86,13 @@ ChatGPT also identified an inconsistency in monetary rounding and provided an im
 Additional unit tests and updated acceptance test expectations were provided to verify the refactored implementation.
 
 The original implementation was preserved through Git version control to allow a direct comparison between the initial and refactored application.
+
+## Prompt 11: UML Diagrams and Final Documentation
+
+"done"
+
+After completing the refactoring stage, ChatGPT provided PlantUML source files documenting the final monolithic application.
+
+The documentation included a system architecture diagram, use case diagram, three class diagrams covering the seven design patterns, and a sequence diagram demonstrating the complete customer ordering workflow.
+
+ChatGPT also provided a final README containing the project context, functional and nonfunctional requirements, design pattern justifications, architecture rationale, installation instructions, testing information, refactoring summary, and application limitations.

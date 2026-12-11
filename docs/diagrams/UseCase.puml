@@ -1,0 +1,46 @@
+@startuml
+
+title Bronco Kitchen - Use Case Diagram
+
+left to right direction
+skinparam shadowing false
+
+actor Customer
+actor "Restaurant Operator\n(Simulated)" as Operator
+
+rectangle "Restaurant Ordering System" {
+
+    usecase "Enter Customer Information" as UC1
+    usecase "View Menu" as UC2
+    usecase "Select Menu Items" as UC3
+    usecase "Customize Food" as UC4
+    usecase "Select Discount" as UC5
+    usecase "Checkout" as UC6
+    usecase "Calculate Order Total" as UC7
+    usecase "View Receipt" as UC8
+    usecase "Submit Payment" as UC9
+    usecase "Validate Payment" as UC10
+    usecase "Track Order Status" as UC11
+    usecase "Receive Notifications" as UC12
+    usecase "Advance Order Status" as UC13
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Customer --> UC6
+Customer --> UC9
+Customer --> UC11
+Customer --> UC12
+
+Operator --> UC13
+
+UC4 ..> UC3 : <<extend>>
+UC6 ..> UC7 : <<include>>
+UC6 ..> UC8 : <<include>>
+UC9 ..> UC10 : <<include>>
+UC13 ..> UC12 : <<include>>
+
+@enduml

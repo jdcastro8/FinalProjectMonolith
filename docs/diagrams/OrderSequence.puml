@@ -1,0 +1,104 @@
+@startuml
+
+title Bronco Kitchen - Customer Order Sequence
+
+skinparam shadowing false
+
+actor Customer
+participant RestaurantApp as App
+participant RestaurantService as Service
+participant InputHandler as Input
+participant MenuService as Menu
+participant OrderBuilder as Builder
+participant Order
+participant ReceiptPrinter as Receipt
+participant PaymentProcessor as Payment
+participant OrderState as State
+participant CustomerNotifier as Notifier
+
+Customer -> App : Start application
+App -> Service : start()
+
+Service -> Input : readCustomerName()
+Input --> Service : Customer name
+
+Service -> Builder : setCustomerName(name)
+
+loop Select menu items
+
+    Service -> Menu : displayMenu()
+    Service -> Input : readChoice(1, 4)
+    Input --> Service : Menu choice
+
+    Service -> Menu : createMenuItem(choice)
+    Menu --> Service : MenuItem
+
+    loop Optional toppings
+
+        Service -> Menu : displayToppings(item)
+        Service -> Input : readChoice(1, 4)
+        Input --> Service : Topping choice
+
+        Service -> Menu : addTopping(item, choice)
+        Menu --> Service : Decorated MenuItem
+
+    end
+
+    Service -> Builder : addItem(item)
+
+end
+
+Service -> Menu : displayDiscounts()
+Service -> Input : readChoice(1, 4)
+Input --> Service : Discount choice
+
+Service -> Menu : createDiscount(choice)
+Menu --> Service : DiscountStrategy
+
+Service -> Builder : setDiscountStrategy(strategy)
+Service -> Builder : build()
+Builder --> Service : Order
+
+Service -> Order : addObserver(notifier)
+
+Service -> Receipt : printReceipt(order)
+Receipt -> Order : getSubtotal(), getDiscountAmount()
+Receipt -> Order : getTax(), getTotal()
+Receipt --> Customer : Display receipt
+
+loop Until payment succeeds
+
+    Service -> Input : readPaymentAmount()
+    Input --> Service : Payment amount
+
+    Service -> Payment : processPayment(order, amount)
+
+    Payment -> Order : getTotal()
+
+    alt Valid payment
+        Payment -> Order : markAsPaid()
+        Payment --> Service : true
+        Service --> Customer : Payment successful
+    else Invalid payment
+        Payment --> Service : false
+        Service --> Customer : Payment failed
+    end
+
+end
+
+loop Until order is completed
+
+    Customer -> Input : Press Enter
+    Input --> Service : Continue
+
+    Service -> Order : advanceStatus()
+    Order -> State : next(order)
+    State -> Order : setState(newState)
+    Order -> Notifier : update(customerName, status)
+    Notifier --> Customer : Status notification
+
+end
+
+Service --> Customer : Final Status - Completed
+
+@enduml

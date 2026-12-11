@@ -1,0 +1,65 @@
+@startuml
+
+title Bronco Kitchen - Decorator Pattern
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+interface MenuItem {
+    + getName() : String
+    + getPrice() : double
+}
+
+class Burger {
+    + getName() : String
+    + getPrice() : double
+}
+
+class Pizza {
+    + getName() : String
+    + getPrice() : double
+}
+
+class Salad {
+    + getName() : String
+    + getPrice() : double
+}
+
+abstract class MenuItemDecorator {
+    # item : MenuItem
+    # MenuItemDecorator(item : MenuItem)
+    + getName() : String
+    + getPrice() : double
+}
+
+class CheeseDecorator {
+    + CheeseDecorator(item : MenuItem)
+    + getName() : String
+    + getPrice() : double
+}
+
+class BaconDecorator {
+    + BaconDecorator(item : MenuItem)
+    + getName() : String
+    + getPrice() : double
+}
+
+class AvocadoDecorator {
+    + AvocadoDecorator(item : MenuItem)
+    + getName() : String
+    + getPrice() : double
+}
+
+MenuItem <|.. Burger
+MenuItem <|.. Pizza
+MenuItem <|.. Salad
+
+MenuItem <|.. MenuItemDecorator
+
+MenuItemDecorator --> "1" MenuItem : wraps
+
+MenuItemDecorator <|-- CheeseDecorator
+MenuItemDecorator <|-- BaconDecorator
+MenuItemDecorator <|-- AvocadoDecorator
+
+@enduml

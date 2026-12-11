@@ -1,0 +1,80 @@
+@startuml
+
+title Bronco Kitchen - Creational Design Patterns
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "Singleton Pattern" {
+
+    class RestaurantConfig <<Singleton>> {
+        - {static} INSTANCE : RestaurantConfig
+        - RestaurantConfig()
+        + {static} getInstance() : RestaurantConfig
+        + getRestaurantName() : String
+        + getTaxRate() : double
+    }
+}
+
+package "Factory Method Pattern" {
+
+    interface MenuItem {
+        + getName() : String
+        + getPrice() : double
+    }
+
+    abstract class MenuItemFactory {
+        + {abstract} createItem() : MenuItem
+    }
+
+    class BurgerFactory
+    class PizzaFactory
+    class SaladFactory
+
+    class Burger
+    class Pizza
+    class Salad
+
+    MenuItemFactory <|-- BurgerFactory
+    MenuItemFactory <|-- PizzaFactory
+    MenuItemFactory <|-- SaladFactory
+
+    MenuItem <|.. Burger
+    MenuItem <|.. Pizza
+    MenuItem <|.. Salad
+
+    BurgerFactory ..> Burger : creates
+    PizzaFactory ..> Pizza : creates
+    SaladFactory ..> Salad : creates
+
+    MenuItemFactory ..> MenuItem
+}
+
+package "Builder Pattern" {
+
+    class OrderBuilder <<Builder>> {
+        - customerName : String
+        - items : List<MenuItem>
+        - discountStrategy : DiscountStrategy
+        + setCustomerName(name : String) : OrderBuilder
+        + addItem(item : MenuItem) : OrderBuilder
+        + setDiscountStrategy(strategy : DiscountStrategy) : OrderBuilder
+        + build() : Order
+    }
+
+    class Order {
+        - customerName : String
+        - items : List<MenuItem>
+        + getCustomerName() : String
+        + getItems() : List<MenuItem>
+        + getSubtotal() : double
+        + getTotal() : double
+    }
+
+    OrderBuilder ..> Order : builds
+}
+
+Order "1" o-- "1..*" MenuItem : contains
+Order ..> RestaurantConfig : tax rate
+
+@enduml
