@@ -64,12 +64,12 @@ class DiscountStrategyTest {
 
         order.setDiscountStrategy(new StudentDiscount());
 
-        assertEquals(8.991,
+        assertEquals(8.99,
                 order.getDiscountedSubtotal(), 0.001);
 
         order.setDiscountStrategy(new PromotionalDiscount());
 
-        assertEquals(7.992,
+        assertEquals(7.99,
                 order.getDiscountedSubtotal(), 0.001);
     }
 }

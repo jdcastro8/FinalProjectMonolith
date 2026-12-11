@@ -28,8 +28,7 @@ class OrderBuilderTest {
                 .addItem(new Pizza())
                 .build();
 
-        assertEquals(22.98, order.getSubtotal(), 0.001,
-                "Subtotal should include both menu items");
+        assertEquals(22.98, order.getSubtotal(), 0.001);
     }
 
     @Test
@@ -54,7 +53,7 @@ class OrderBuilderTest {
                 .setDiscountStrategy(new StudentDiscount())
                 .build();
 
-        assertEquals(8.991,
+        assertEquals(8.99,
                 order.getDiscountedSubtotal(), 0.001);
     }
 
@@ -66,7 +65,7 @@ class OrderBuilderTest {
                 .addItem(new Burger())
                 .build();
 
-        assertEquals(0.94905, order.getTax(), 0.001);
+        assertEquals(0.95, order.getTax(), 0.001);
     }
 
     @Test
@@ -118,5 +117,30 @@ class OrderBuilderTest {
 
         assertThrows(UnsupportedOperationException.class, () ->
                 order.getItems().add(new Pizza()));
+    }
+
+    @Test
+    void testReceiptAmountsMatchTotal() {
+
+        Order order = new OrderBuilder()
+                .setCustomerName("Julian")
+                .addItem(new BaconDecorator(
+                        new CheeseDecorator(new Burger())))
+                .addItem(new Pizza())
+                .setDiscountStrategy(new StudentDiscount())
+                .build();
+
+        assertEquals(26.48, order.getSubtotal(), 0.001);
+        assertEquals(2.65, order.getDiscountAmount(), 0.001);
+        assertEquals(2.26, order.getTax(), 0.001);
+        assertEquals(26.09, order.getTotal(), 0.001);
+
+        assertEquals(
+                order.getSubtotal()
+                        - order.getDiscountAmount()
+                        + order.getTax(),
+                order.getTotal(),
+                0.001,
+                "Receipt amounts must add up to the final total");
     }
 }

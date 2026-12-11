@@ -1,5 +1,7 @@
 package org.example;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -43,35 +45,55 @@ public class Order {
                 Objects.requireNonNull(discountStrategy);
     }
 
+    private BigDecimal money(double amount) {
+
+        return BigDecimal.valueOf(amount)
+                .setScale(2, RoundingMode.HALF_UP);
+    }
+
     public double getSubtotal() {
 
-        double subtotal = 0;
+        BigDecimal subtotal = BigDecimal.ZERO;
 
         for (MenuItem item : items) {
-            subtotal += item.getPrice();
+
+            subtotal = subtotal.add(money(item.getPrice()));
         }
 
-        return subtotal;
+        return subtotal.doubleValue();
     }
 
     public double getDiscountedSubtotal() {
-        return discountStrategy.applyDiscount(getSubtotal());
+
+        return money(getSubtotal())
+                .subtract(money(getDiscountAmount()))
+                .doubleValue();
     }
 
     public double getDiscountAmount() {
-        return getSubtotal() - getDiscountedSubtotal();
+
+        double subtotal = getSubtotal();
+
+        double discounted =
+                discountStrategy.applyDiscount(subtotal);
+
+        return money(subtotal - discounted).doubleValue();
     }
 
     public double getTax() {
-        return getDiscountedSubtotal()
-                * RestaurantConfig.getInstance().getTaxRate();
+
+        return money(getDiscountedSubtotal())
+                .multiply(BigDecimal.valueOf(
+                        RestaurantConfig.getInstance().getTaxRate()))
+                .setScale(2, RoundingMode.HALF_UP)
+                .doubleValue();
     }
 
     public double getTotal() {
 
-        return Math.round(
-                (getDiscountedSubtotal() + getTax()) * 100.0)
-                / 100.0;
+        return money(getDiscountedSubtotal())
+                .add(money(getTax()))
+                .doubleValue();
     }
 
     public boolean isPaid() {
@@ -113,6 +135,7 @@ public class Order {
     private void notifyObservers() {
 
         for (OrderObserver observer : List.copyOf(observers)) {
+
             observer.update(customerName, getStatus());
         }
     }

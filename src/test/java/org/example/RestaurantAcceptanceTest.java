@@ -57,9 +57,10 @@ class RestaurantAcceptanceTest {
         assertTrue(output.contains("Pizza: $12.99"));
         assertTrue(output.contains("Subtotal: $26.48"));
         assertTrue(output.contains("Discount: -$2.65"));
-        assertTrue(output.contains("Total: $26.10"));
+        assertTrue(output.contains("Tax: $2.26"));
+        assertTrue(output.contains("Total: $26.09"));
         assertTrue(output.contains("Payment successful!"));
-        assertTrue(output.contains("Change: $3.90"));
+        assertTrue(output.contains("Change: $3.91"));
         assertTrue(output.contains("Final Status: Completed"));
     }
 

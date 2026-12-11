@@ -71,3 +71,18 @@ JUnit 5 was selected for unit and acceptance testing.
 The initial implementation was designed to establish functional behavior before refactoring. The interactive application currently combines user input, menu selection, order creation, payment processing, and receipt presentation within the application driver.
 
 The next development stage will focus on separating these responsibilities while preserving the existing application behavior.
+
+
+## Prompt 10: Application Refactoring
+
+"done"
+
+After completing the initial interactive application and acceptance tests, ChatGPT provided instructions for refactoring the monolithic application.
+
+The refactoring separated input validation, menu operations, receipt formatting, and application workflow into specialized classes.
+
+ChatGPT also identified an inconsistency in monetary rounding and provided an improved implementation using BigDecimal.
+
+Additional unit tests and updated acceptance test expectations were provided to verify the refactored implementation.
+
+The original implementation was preserved through Git version control to allow a direct comparison between the initial and refactored application.
